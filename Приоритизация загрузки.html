@@ -1284,13 +1284,17 @@
                 transportRowCount.set(row.transport, count + 1);
             });
             
+            // Track which transports have already shown their cubature
+            const transportCubicShown = new Set();
+            
             const displayData = data.slice(0, 100);
             
             displayData.forEach(row => {
                 const tr = document.createElement('tr');
                 let cubicValue = '';
                 
-                if (row.displayBrandSequence == 1) {
+                // Show cubature on the first row of each transport
+                if (!transportCubicShown.has(row.transport)) {
                     const cubic = cubicMap.get(row.transport);
                     if (cubic !== undefined) {
                         const rowCount = transportRowCount.get(row.transport) || 1;
@@ -1302,8 +1306,9 @@
                         } else {
                             cubicValue = `<strong>${cubic.toFixed(3)} (м³)</strong>`;
                         }
+                        transportCubicShown.add(row.transport);
                     } else {
-                        console.log('  No cubic data for transport:', row.transport, 'with brandSeq=1');
+                        console.log('  No cubic data for transport:', row.transport);
                     }
                 }
                 
@@ -1347,19 +1352,14 @@
                     transportRowCount.set(row.transport, count + 1);
                 });
                 
-                const transportFirstSeqMap = new Map();
-                processedData.forEach(row => {
-                    if (row.displayBrandSequence == 1) {
-                        if (!transportFirstSeqMap.has(row.transport)) {
-                            transportFirstSeqMap.set(row.transport, true);
-                        }
-                    }
-                });
+                // Track which transports have already shown their cubature
+                const transportCubicShown = new Set();
                 
                 const exportData = processedData.map(row => {
                     let cubicValue = '';
                     
-                    if (row.displayBrandSequence == 1 && transportFirstSeqMap.has(row.transport)) {
+                    // Show cubature on the first row of each transport
+                    if (!transportCubicShown.has(row.transport)) {
                         const cubic = cubicMap.get(row.transport);
                         if (cubic !== undefined) {
                             const rowCount = transportRowCount.get(row.transport) || 1;
@@ -1369,8 +1369,8 @@
                             } else {
                                 cubicValue = cubic.toFixed(3) + ' (м³)';
                             }
+                            transportCubicShown.add(row.transport);
                         }
-                        transportFirstSeqMap.delete(row.transport);
                     }
                     
                     return {
