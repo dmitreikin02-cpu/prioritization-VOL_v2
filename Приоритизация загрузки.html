@@ -1034,8 +1034,9 @@
             posmData.forEach(row => {
                 const brand = normalizeBrand(getColumnValue(row, 'Бренд', 'бренд') || '');
                 const storeNumber = (getColumnValue(row, 'магазин', 'Магазин') || '').toString().trim();
+                const raceNumber = getColumnValue(row, 'Рейс', 'рейс');
                 
-                if (!storeNumber || !brand) return;
+                if (!storeNumber || !brand || !raceNumber) return;
                 
                 if (!posmMap.has(storeNumber)) {
                     posmMap.set(storeNumber, new Map());
@@ -1065,7 +1066,7 @@
                 const comment = commentParts.join(' ');
                 
                 posmMap.get(storeNumber).get(brand).push({
-                    'Транспорт/№ заказа': getColumnValue(row, 'Рейс', 'рейс') || '',
+                    'Транспорт/№ заказа': raceNumber,
                     '№ магазина': storeNumber,
                     'Бренд': brand,
                     'ТЦ': '',
