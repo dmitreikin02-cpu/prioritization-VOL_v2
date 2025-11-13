@@ -452,7 +452,6 @@
             <div class="buttons-section">
                 <button id="processBtn" disabled>Обработать данные</button>
                 <button id="downloadBtn" class="secondary" disabled>📥 Скачать Excel</button>
-                <button id="printBtn" class="secondary" disabled>🖨️ Печать таблицы</button>
                 <button id="resetBtn" class="reset">🔄 Сбросить</button>
             </div>
  
@@ -1200,7 +1199,6 @@
                         document.getElementById('statsSection').classList.remove('hidden');
                         displayPreview(result);
                         document.getElementById('downloadBtn').disabled = false;
-                        document.getElementById('printBtn').disabled = false;
                         loadingDiv.remove();
                         showMessage('Данные успешно обработаны!', 'success');
                     } catch (error) {
@@ -1533,11 +1531,6 @@
                 showMessage(`Ошибка при создании Excel файла: ${error.message}`, 'error');
             }
         }
-        function printTable() {
-            const printDate = document.getElementById('printDate');
-            printDate.textContent = `Дата: ${new Date().toLocaleString('ru-RU')}`;
-            window.print();
-        }
         function resetAll() {
             file1Data = null;
             file2Data = null;
@@ -1555,7 +1548,6 @@
             document.getElementById('file3Box').classList.remove('loaded');
             document.getElementById('processBtn').disabled = true;
             document.getElementById('downloadBtn').disabled = true;
-            document.getElementById('printBtn').disabled = true;
             document.getElementById('statsSection').classList.add('hidden');
             document.getElementById('previewSection').classList.add('hidden');
             document.getElementById('scheduleTypeSelector').classList.add('hidden');
@@ -1573,7 +1565,6 @@
         setupFileUpload('file3Box', 'file3', 'file3Name', 3);
         document.getElementById('processBtn').addEventListener('click', processData);
         document.getElementById('downloadBtn').addEventListener('click', downloadExcel);
-        document.getElementById('printBtn').addEventListener('click', printTable);
         document.getElementById('resetBtn').addEventListener('click', resetAll);
         showMessage('Загрузите файлы для начала работы', 'info');
     </script>
